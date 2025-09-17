@@ -1,20 +1,18 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { buttonHover } from '../styles/framer';
+import { Button } from './generics/Button';
 
 const Home = () => {
 	return (
 		<motion.div
-			animate={{ marginTop: 200, opacity: 0.2, rotateZ: 180 }}
+			initial={{ opacity: 0 }}
+			animate={{ opacity: 1 }}
+			transition={{ delay: 1, duration: 1.5 }}
 			className="home container"
 		>
-			<h2 animate={{ fontSize: '50px', color: '#ff2994', x: 100, y: -100 }}>
-				Welcome to Pizza Joint
-			</h2>
-			<Link to="/base">
-				<motion.button animate={{ scale: 1.5 }}>
-					Create Your Pizza
-				</motion.button>
-			</Link>
+			<h2>Welcome to Pizza Joint</h2>
+			<Button to="/base" label="Create Your Pizza" />
 		</motion.div>
 	);
 };

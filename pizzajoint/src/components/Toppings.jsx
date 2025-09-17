@@ -1,5 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router';
+import { motion } from 'framer-motion';
+import { liHover } from '../styles/framer';
+import { Button } from './generics/Button';
 
 const Toppings = ({ addTopping, pizza }) => {
 	let toppings = [
@@ -18,16 +21,18 @@ const Toppings = ({ addTopping, pizza }) => {
 				{toppings.map((topping) => {
 					let spanClass = pizza.toppings.includes(topping) ? 'active' : '';
 					return (
-						<li key={topping} onClick={() => addTopping(topping)}>
+						<motion.li
+							key={topping}
+							onClick={() => addTopping(topping)}
+							whileHover={liHover.whileHover}
+						>
 							<span className={spanClass}>{topping}</span>
-						</li>
+						</motion.li>
 					);
 				})}
 			</ul>
 
-			<Link to="/order">
-				<button>Order</button>
-			</Link>
+			<Button to="/order" label="Order" />
 		</div>
 	);
 };
