@@ -2,16 +2,21 @@ import { motion } from 'framer-motion';
 import { liHover } from '../styles/framer';
 import { Button } from './generics/Button';
 
-const containerVariants = {
+export const containerVariants = {
 	hidden: { opacity: 0, x: '100vw' },
 	visible: {
 		opacity: 1,
 		x: 0,
-		transition: { type: 'spring', delay: 0.5, stiffness: 120 },
+		transition: {
+			type: 'spring',
+			stiffness: 120,
+			delay: 0.5,
+			when: 'beforeChildren',
+		},
 	},
 };
 
-const nextVariants = {
+export const nextVariants = {
 	hidden: { x: '-100vw' },
 	visible: {
 		x: 0,
